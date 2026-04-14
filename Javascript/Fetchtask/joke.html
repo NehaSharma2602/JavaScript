@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            background-image: url("./download.jpg");
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #jokeContainer{
+            height: 500px;
+            width: 500px;
+            border:  solid;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1{
+            color: black;
+            text-shadow: 2px 2px 2px rgb(123, 4, 123);
+            text-align: center;
+            margin-top: 30px;
+        }
+        button{
+            
+        }
+
+    </style>
+</head>
+<body>
+
+    <section id="jokeContainer">
+        <header><h1>Do you want me to tell you a joke</h1></header>
+        <button>Click me</button>
+
+    </section>
+
+
+
+    <script>
+        let jokeContainer = document.getElementById("jokeContainer")
+        let jokeFromDb = async ()=>{
+            let data = await fetch(
+                "https://official-joke-api.appspot.com/random_joke"
+            );
+            let joke = await data.json();
+
+            console.log(joke)
+        }
+
+    </script>
+    
+</body>
+</html>
